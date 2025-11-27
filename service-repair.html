@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Repair Services — YourCompany</title>
+  <meta name="description" content="Professional appliance, electronics, and home repair services with quick response and certified technicians." />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Repair Services — YourCompany">
+  <meta property="og:description" content="Fast and reliable repair services for home and office appliances.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="/assets/images/repair-hero.jpg">
+
+  <!-- Schema -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "name": "Repair Services",
+    "serviceType": ["Appliance Repair","Electronics Repair","Home Repair"],
+    "provider": {
+      "@type": "Organization",
+      "name": "YourCompany",
+      "url": "https://yourdomain.com"
+    },
+    "areaServed": "PK"
+  }
+  </script>
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    :root{ --brand:blue; }
+    body{ background:#f8f9fa; }
+    .hero{
+      background: linear-gradient(90deg, rgba(255,83,83,0.07), rgba(0,0,0,0.03));
+      padding:2rem; border-radius:.7rem;
+    }
+    .img-cover{ width:100%; height:230px; object-fit:cover; border-radius:.6rem; }
+    .cta-main{ background:var(--brand); color:#fff; }
+  </style>
+</head>
+<body>
+
+<header class="container py-3">
+  <nav class="d-flex justify-content-between align-items-center">
+    <a href="/" class="text-decoration-none d-flex align-items-center">
+      <img src="TechStore Logo Design.png" style="height:42px;margin-right:8px;">
+      <span class="fw-bold fs-5">Techstore</span>
+    </a>
+
+    <div>
+      <a href="/service-installation.html" class="btn btn-outline-dark btn-sm me-2">Installation</a>
+      <a href="/service-repair.html" class="btn btn-danger btn-sm">Repair</a>
+    </div>
+  </nav>
+</header>
+
+<main class="container mb-5">
+
+  <!-- Breadcrumb -->
+  <nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+      <li class="breadcrumb-item"><a href="/">Home</a></li>
+      <li class="breadcrumb-item active">Repair Services</li>
+    </ol>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero mb-4 shadow-sm">
+    <div class="row align-items-center">
+      <div class="col-md-7">
+        <h1>Repair Services</h1>
+        <p class="lead">Fast. Reliable. Guaranteed.  
+        Certified technicians for home & office repair.</p>
+
+        <div class="d-flex gap-2">
+          <a href="#repairForm" class="btn cta-main btn-lg">Book a Repair</a>
+          <a href="#services" class="btn btn-outline-dark btn-lg">View Services</a>
+        </div>
+
+        <ul class="mt-3 small">
+          <li>Same-day repair in major cities</li>
+          <li>90-day service warranty</li>
+          <li>Affordable service charges</li>
+        </ul>
+      </div>
+
+      <div class="col-md-5 text-center">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSZxb4CS5LmTyuLiEHfinROQhkjD8GD7DALxg&s" class="img-fluid rounded" alt="Repair technician">
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section id="services" class="mb-4">
+    <h2 class="h4 mb-3">What we repair</h2>
+    <div class="row g-3">
+
+      <div class="col-sm-6 col-lg-3">
+        <div class="card h-100 p-3">
+          <h6>Home Appliances</h6>
+          <p class="small text-muted">AC, fridge, microwave, washing machine, geyser</p>
+        </div>
+      </div>
+
+      <div class="col-sm-6 col-lg-3">
+        <div class="card h-100 p-3">
+          <h6>Electronics</h6>
+          <p class="small text-muted">CCTV, Wi-Fi routers, LED TVs, laptops</p>
+        </div>
+      </div>
+
+      <div class="col-sm-6 col-lg-3">
+        <div class="card h-100 p-3">
+          <h6>Power & Electrical</h6>
+          <p class="small text-muted">Wiring, breaker panels, switches, UPS repair</p>
+        </div>
+      </div>
+
+      <div class="col-sm-6 col-lg-3">
+        <div class="card h-100 p-3">
+          <h6>Home Fixes</h6>
+          <p class="small text-muted">Plumbing, door/lock repair, handyman jobs</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section class="mb-4">
+    <h2 class="h5 mb-3">How it works</h2>
+    <div class="row text-center g-3">
+      <div class="col-md-4">
+        <div class="p-3 bg-white rounded shadow-sm h-100">
+          <b>1. Book</b>
+          <p class="small text-muted">Submit your repair request online.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="p-3 bg-white rounded shadow-sm h-100">
+          <b>2. Diagnose</b>
+          <p class="small text-muted">Technician inspects and provides estimate.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="p-3 bg-white rounded shadow-sm h-100">
+          <b>3. Fix & Warranty</b>
+          <p class="small text-muted">Quick repair + warranty slip provided.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery -->
+  <section class="mb-4">
+    <h2 class="h5 mb-3">Recent Repairs</h2>
+    <div class="row g-3">
+      <div class="col-6 col-md-3">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRLOkAxasac8A12Bz39ESKTaWmH32kOgDo6VQ&s" class="img-cover" alt="AC repair">
+      </div>
+      <div class="col-6 col-md-3">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTw7JbnOUCz-uWZ_KbLVgOT7YXCrw9okeH6Xg&s" class="img-cover" alt="Fridge repair">
+      </div>
+      <div class="col-6 col-md-3">
+        <img src="https://5.imimg.com/data5/SELLER/Default/2024/5/419372602/TK/JM/XF/203576637/cctv-camera-repairing-service.jpg" class="img-cover" alt="CCTV repair">
+      </div>
+      <div class="col-6 col-md-3">
+        <img src="https://spyrkaelectric.com/wp-content/uploads/2016/03/Electrical-Hazards-in-Your-Home-Aluminum-Wiring-Repair-Spyrka-Electric-CA.jpg" class="img-cover" alt="Wiring fix">
+      </div>
+    </div>
+  </section>
+
+  <!-- Repair Form -->
+  <section id="repairForm" class="mb-5">
+    <h2 class="h5 mb-3">Book a Repair</h2>
+    <form action="/api/repair" method="post" class="card p-3">
+
+      <div class="row g-2">
+        <div class="col-md-6">
+          <label class="form-label">Full Name</label>
+          <input name="name" required class="form-control" placeholder="Your name">
+        </div>
+
+        <div class="col-md-6">
+          <label class="form-label">Phone</label>
+          <input name="phone" required class="form-control" placeholder="+92 300 0000000">
+        </div>
+
+        <div class="col-md-6">
+          <label class="form-label">Repair Category</label>
+          <select name="category" class="form-select" required>
+            <option value="">Select...</option>
+            <option>Home Appliances</option>
+            <option>Electronics</option>
+            <option>Electrical / Power</option>
+            <option>General Repair</option>
+          </select>
+        </div>
+
+        <div class="col-md-6">
+          <label class="form-label">Preferred Visit Time</label>
+          <input name="time" class="form-control" placeholder="Example: Tomorrow 4 PM">
+        </div>
+
+        <div class="col-12">
+          <label class="form-label">Issue Details</label>
+          <textarea name="details" rows="3" class="form-control" placeholder="Describe the problem & address"></textarea>
+        </div>
+
+        <div class="col-12 d-flex gap-2">
+          <button class="btn cta-main">Submit Request</button>
+          <a href="/contact.html" class="btn btn-outline-dark">Contact Support</a>
+        </div>
+      </div>
+
+    </form>
+  </section>
+
+  <!-- FAQ -->
+  <section class="mb-5">
+    <h2 class="h5 mb-3">FAQ</h2>
+
+    <div class="accordion" id="faqR">
+      <div class="accordion-item">
+        <h2 class="accordion-header">
+          <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#r1">
+            Do you offer home service?
+          </button>
+        </h2>
+        <div id="r1" class="accordion-collapse collapse">
+          <div class="accordion-body">Yes, technicians come to your home or office.</div>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <h2 class="accordion-header">
+          <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#r2">
+            What is your service charge?
+          </button>
+        </h2>
+        <div id="r2" class="accordion-collapse collapse">
+          <div class="accordion-body">Service charges vary by city and category. Technician informs on-site.</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+<footer class="bg-white py-3">
+  <div class="container d-flex justify-content-between">
+    <div class="small text-muted">© <span id="year"></span> YourCompany</div>
+    <div>
+      <a href="/privacy.html" class="small me-3">Privacy</a>
+      <a href="/terms.html" class="small">Terms</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,1920 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>TechStore — IT Equipment & Free Services</title>
+
+  <!-- Bootstrap CSS (CDN) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    :root {
+      --dell: #007bff;
+      --hp: #6c757d;
+      --apple-bg: #f3f4f6;
+      --lg: #e83e8c;
+      --canon: #dc3545;
+      --acc: #28a745;
+      --violet: #6d28d9;
+      --sky: #0ea5e9;
+      --pink: #fb7185;
+      --card-shadow: 0 12px 30px rgba(16, 24, 40, 0.06);
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    body {
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      margin: 0;
+      background: linear-gradient(180deg, #f6f8fb, #ffffff);
+      color: #0f172a;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    .container-xl {
+      max-width: 1200px;
+      padding: 0 16px
+    }
+
+    /* ---------------- NAVBAR ---------------- */
+    .navbar-grad {
+      background: linear-gradient(90deg, var(--sky), var(--violet));
+      transition: all .28s ease;
+    }
+
+    .navbar-grad.scrolled {
+      box-shadow: 0 12px 30px rgba(2, 6, 23, 0.12);
+      transform: translateY(-2px);
+    }
+
+    .navbar-brand {
+      font-weight: 800;
+      color: #fff;
+      letter-spacing: .4px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .navbar-brand img {
+      height: 42px;
+      transition: transform .28s ease, filter .28s ease;
+    }
+
+    .navbar-brand img:hover {
+      transform: scale(1.12);
+      filter: drop-shadow(0 6px 18px rgba(109, 40, 217, 0.35));
+    }
+
+    .nav-link {
+      color: rgba(255, 255, 255, 0.95) !important;
+      transition: transform .18s ease, color .18s ease;
+    }
+
+    .nav-link:hover {
+      color: #ffeb3b !important;
+      transform: scale(1.08);
+    }
+
+    .cart-item {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 15px;
+      align-items: center;
+      border-bottom: 1px solid #eee;
+      padding-bottom: 10px;
+    }
+
+    .cart-item img {
+      width: 50px;
+      height: 50px;
+      object-fit: cover;
+      border-radius: 6px;
+    }
+
+    .cart-item-details {
+      flex-grow: 1;
+    }
+
+    .remove-btn {
+      color: #dc3545;
+      cursor: progress;
+    }
+
+    /* carousel */
+    #heroCarouselWrapper {
+      width: 100vw;
+      margin-left: calc(-50vw + 50%);
+      position: relative;
+    }
+
+    #heroCarousel {
+      position: relative;
+    }
+
+    #heroCarousel .carousel-item {
+      height: 700px;
+      position: relative;
+    }
+
+    #heroCarousel .carousel-item img {
+      width: 100%;
+      height: 800px;
+      object-fit: cover;
+    }
+
+    #heroCarousel .carousel-item::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.4);
+    }
+
+    Caption styling #heroCarousel .carousel-caption {
+      position: absolute;
+      top: 50%;
+      left: 10%;
+      transform: translateY(-50%);
+      color: #fff;
+      text-align: left;
+      z-index: 2;
+      animation: slideIn 1s ease-out forwards;
+    }
+    #heroCarousel .carousel-caption h2 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin-bottom: 15px;
+      text-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+    }
+    #heroCarousel .carousel-caption {
+      position: absolute;
+      top: 50%;
+      left: 10%;
+      transform: translateY(-50%);
+      text-align: left;
+      z-index: 2;
+    }
+
+    /* Shop Now Button */
+    .carousel-caption .btn-shop {
+      display: inline-block;
+      margin-top: 15px;
+      padding: 10px 25px;
+      font-size: 1rem;
+      font-weight: bold;
+      color: #fff;
+      background-color: #ff3d00;
+      border: none;
+      border-radius: 30px;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      opacity: 0;
+      animation: fadeInUp 1.2s forwards;
+    }
+
+    .carousel-caption .btn-shop:hover {
+      background-color: #e63600;
+      transform: translateY(-3px);
+    }
+
+    /* contact */
+    body {
+      font-family: 'Arial', sans-serif;
+      background-color: #f8f9fa;
+    }
+
+    .hero-section {
+      background: url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1920') center/cover no-repeat;
+      color: #fff;
+      text-align: center;
+      padding: 6rem 1rem;
+      box-shadow: inset 0 0 0 1000px rgba(0, 0, 0, 0.5);
+    }
+
+    .hero-section h1 {
+      font-size: 3rem;
+      font-weight: 700;
+    }
+
+    .section {
+      padding: 4rem 0;
+    }
+
+    .section h2 {
+      color: #e65774;
+      margin-bottom: 2rem;
+      text-align: center;
+    }
+
+    .form-container {
+      max-width: 700px;
+      margin: auto;
+    }
+
+    #map {
+      width: 100%;
+      height: 400px;
+      border-radius: 0.5rem;
+      margin-bottom: 2rem;
+    }
+
+    /* Animations */
+    @keyframes slideIn {
+      0% {
+        opacity: 0;
+        transform: translateY(50px);
+      }
+
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeInUp {
+      0% {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Dots indicators */
+    #heroCarousel .carousel-indicators [data-bs-target] {
+      background-color: #fff;
+      opacity: 0.8;
+    }
+
+    #heroCarousel .carousel-indicators .active {
+      background-color: #ff3d00;
+      opacity: 1;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 992px) {
+      #heroCarousel .carousel-caption h2 {
+        font-size: 2rem;
+      }
+
+      #heroCarousel .carousel-caption p {
+        font-size: 1rem;
+      }
+
+      .carousel-caption .btn-shop {
+        font-size: 0.9rem;
+        padding: 8px 20px;
+      }
+    }
+
+    @media (max-width: 576px) {
+      #heroCarousel .carousel-item {
+        height: 350px;
+      }
+
+      #heroCarousel .carousel-caption {
+        left: 5%;
+      }
+
+      #heroCarousel .carousel-caption h2 {
+        font-size: 1.5rem;
+      }
+
+      #heroCarousel .carousel-caption p {
+        font-size: 0.9rem;
+      }
+
+      .carousel-caption .btn-shop {
+        font-size: 0.8rem;
+        padding: 6px 15px;
+      }
+    }
+
+    /* ---------------- PRODUCTS ---------------- */
+
+    .product-img {
+      height: 180px;
+      object-fit: cover;
+      width: 100%;
+      display: block;
+    }
+
+    .price {
+      font-weight: 700;
+      color: #059669;
+    }
+
+    .btn-buy {
+      background: linear-gradient(90deg, var(--violet), var(--sky));
+      border: none;
+      color: white;
+      width: 100%;
+      margin-top: 5px;
+    }
+
+    .btn-buy:hover {
+      opacity: .9;
+    }
+
+    .btn-cart {
+      background: #ff5722;
+      border: none;
+      color: white;
+      width: 100%;
+      margin-top: 5px;
+    }
+
+    .btn-cart:hover {
+      opacity: .9;
+    }
+
+    /* Make Place Order buttons match the navbar gradient */
+    #checkoutBtn,
+    .offcanvas .btn-success {
+      background: linear-gradient(90deg, var(--sky), var(--violet));
+      border: none;
+      color: #fff;
+      box-shadow: 0 8px 20px rgba(13, 20, 30, 0.12);
+      transition: transform .18s ease, box-shadow .18s ease, opacity .12s ease;
+    }
+
+    #checkoutBtn:hover,
+    .offcanvas .btn-success:hover {
+      transform: translateY(-3px);
+      opacity: 0.95;
+      box-shadow: 0 12px 30px rgba(13, 20, 30, 0.16);
+    }
+
+    #checkoutDrawer {
+      position: fixed;
+      right: -100%;
+      top: 0;
+      width: 350px;
+      height: 100%;
+      background: #fff;
+      box-shadow: -4px 0 20px rgba(0, 0, 0, 0.2);
+      transition: right .3s;
+      z-index: 9999;
+      padding: 20px;
+      overflow-y: auto;
+    }
+
+    #checkoutDrawer.open {
+      right: 0;
+    }
+
+    #checkoutDrawer h4 {
+      margin-bottom: 20px;
+    }
+
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 15px;
+      align-items: center;
+    }
+
+    .cart-item img {
+      width: 50px;
+      height: 50px;
+      object-fit: cover;
+      border-radius: 6px;
+    }
+
+    .cart-item button {
+      background: gradiant
+      ;
+      border: none;
+      color: white;
+      padding: 0 5px;
+      font-size: 14px;
+      border-radius: 6px;
+    }
+
+    .quantity-controls {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .section-title {
+      margin-top: 30px;
+      margin-bottom: 15px;
+      border-bottom: 2px solid #ccc;
+      padding-bottom: 5px;
+    }
+
+    .service-card {
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .service-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    }
+
+    .service-icon {
+      font-size: 2.5rem;
+      color: gradiant;
+    }
+
+    .section-title {
+      border-bottom: 3px solid #e65774;
+      display: inline-block;
+      margin-bottom: 1rem;
+    }
+
+    body {
+      font-family: 'Arial', sans-serif;
+      background-color: #f8f9fa;
+    }
+
+
+
+    .review-card {
+      background: #fff;
+      border-radius: 1rem;
+      padding: 2rem;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      text-align: center;
+      transition: transform 0.3s;
+    }
+
+    .review-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .review-card img {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-bottom: 1rem;
+    }
+
+    .review-stars {
+      color: #f6c84c;
+      font-size: 1.2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .review-text {
+      font-size: 0.95rem;
+      color: #555;
+    }
+
+    /* ---------------- ANIMATIONS ---------------- */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ---------------- CHECKOUT DRAWER (offcanvas) ---------------- */
+    .checkout-drawer {
+  position: fixed;
+  top: 0;
+  right: -420px;
+  width: 380px;
+  height: 100%;
+  background: #fff;
+  box-shadow: -5px 0 18px rgba(0,0,0,0.25);
+  padding: 20px;
+  border-radius: 10px 0 0 10px;
+  transition: right 0.35s ease;
+  z-index: 1000;
+  overflow-y: auto;
+}
+
+.checkout-drawer.open { right: 0; }
+
+.drawer-header { margin-bottom: 15px; }
+
+.cart-items { max-height: 200px; overflow-y: auto; }
+
+.card-details { display: none; }
+
+.card-icon {
+  width: 40px; 
+  opacity: 0.3;
+  transition: 0.3s;
+}
+
+.card-icon.active { opacity: 1; }
+    /* ---------------- BACK TO TOP ---------------- */
+    #toTop {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--pink), var(--violet));
+      color: white;
+      box-shadow: 0 8px 22px rgba(13, 20, 30, 0.18);
+      cursor: pointer;
+      z-index: 1200;
+      opacity: 0;
+      transform: scale(.9);
+      transition: .28s;
+    }
+
+    #toTop.show {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    /* ---------------- FOOTER ---------------- */
+    footer {
+      margin-top: 40px;
+      /* full-bleed footer: span entire viewport width */
+      width: 100vw;
+      position: relative;
+      left: 50%;
+      right: 50%;
+      margin-left: -50vw;
+      margin-right: -50vw;
+      padding: 26px 0; /* keep vertical padding, let inner container control horizontal gutters */
+      background: linear-gradient(90deg, #071029, #0d1b2a);
+      color: #dbeafe;
+      border-radius: 0; /* remove rounded corners for full-width */
+    }
+
+    @media (max-width:991px) {
+      .product-img {
+        height: 130px;
+        
+      }
+
+      .carousel-item img {
+        height: 300px;
+      }
+
+      .sidebar-card {
+        position: static;
+        top: auto;
+        margin-bottom: 12px;
+      }
+    }
+
+    .small-muted {
+      color: #6b7280;
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg navbar-grad sticky-top">
+    <div class="container-xl">
+      <a class="navbar-brand" href="#">
+        <img src="TechStore Logo Design.png" alt="TechStore Logo" />
+        <span>TechStore</span>
+      </a>
+
+      <button class="navbar-toggler btn btn-sm btn-light" type="button" data-bs-toggle="collapse"
+        data-bs-target="#navCollapse">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navCollapse">
+        <ul class="navbar-nav ms-auto align-items-lg-center">
+          <li class="nav-item"><a class="nav-link px-3" href="#home">Home</a></li>
+          <li class="nav-item"><a class="nav-link px-3" href="#productSection">Products</a></li>
+          <li class="nav-item"><a class="nav-link px-3" href="#services">Services</a></li>
+          <li class="nav-item"><a class="nav-link px-3" href="#about">About</a></li>
+          <li class="nav-item"><a class="nav-link px-3" href="#faqs">FAQs</a></li>
+          <li class="nav-item"><a class="nav-link px-3" href="#contactForm">Contact</a></li>
+          <li class="nav-item"><a class="nav-link px-3" href="#review">Review</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main class="p-0 m-0" style="padding:0;margin:0;">
+    <section id="home" class="p-0 m-0" style="padding:0;margin:0;">
+      <div id="heroCarouselWrapper" style="margin-top:0;">
+        <div id="heroCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="4000">
+
+      <!-- indicators -->
+          <div class="carousel-indicators">
+            <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active"></button>
+            <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1"></button>
+            <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2"></button>
+          </div>
+
+          <!-- Carousel items -->
+          <div class="carousel-inner">
+
+            <!-- Slide 1 -->
+            <div class="carousel-item active">
+              <img src="Blue and White Modern Big Sale Banner.png" alt="Mega Sale Banner">
+              <div class="carousel-caption d-none d-md-block">
+                <h2>Big Mega Sale</h2>
+                <p>Grab your favourite electronics at amazing prices!</p>
+                
+              </div>
+            </div>
+
+            <!-- Slide 2 -->
+            <div class="carousel-item">
+              <img src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=1600&q=80&auto=format&fit=crop"
+                alt="Laptops">
+              <div class="carousel-caption d-none d-md-block">
+                <h2>Top Laptops</h2>
+                <p>Best prices | Best performance | Limited time offer</p>
+              
+              </div>
+            </div>
+
+            <!-- Slide 3 -->
+            <div class="carousel-item">
+              <img src="https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?w=1600&q=80&auto=format&fit=crop"
+                alt="CCTV">
+              <div class="carousel-caption d-none d-md-block">
+                <h2>Security Accessories</h2>
+                <p>Advanced CCTV & accessories for home & office</p>
+              
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Controls -->
+          <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon"></span>
+          </button>
+          <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+            <span class="carousel-control-next-icon"></span>
+          </button>
+
+        </div>
+      </div>
+    </section>
+  </main>
+ 
+  <section class="container" id="productSection">
+
+        <!-- Dell -->
+          <div id="dell" class="mb-4 section-dell">
+            <h5 class="section-title mb-3">Dell</h5>
+            <div class="row gy-3">
+              <!-- Dell XPS 13 -->
+              <div class="col-sm-6 col-md-4">
+                <div class="card card-product" data-prod='{"brand":"Dell","title":"Dell XPS 13 (9310)","price":"325000","img":"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTp5MW8KCu4oJJJWeqHOVDCJXuXhBPVh8f4Qg&s","specs":"Intel Core i7-1165G7 • 16GB • 512GB • 13.4\" FHD+"}'>
+                  <img class="product-img" src="https://m.media-amazon.com/images/I/61d2qqdNq3L.jpg_BO30,255,255,255_UF900,850_SR1910,1000,0,C_QL100_.jpg" alt="Dell XPS 13">
+                  <div class="card-body">
+                    <h6 class="card-title">Dell XPS 13 (9310)</h6>
+                    <p class="mb-1 small text-muted">Intel i7 • 16GB • 512GB • 13.4" FHD+</p>
+                    <div class="d-flex justify-content-between align-items-center">
+                      <div class="price">PKR 325,000</div>
+                      <button class="btn btn-sm btn-buy buy-btn">Buy Now</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Dell Inspiron 15 -->
+              <div class="col-sm-6 col-md-4">
+                <div class="card card-product" data-prod='{"brand":"Dell","title":"Dell Inspiron 15 5510","price":"145000","img":"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSjtcMoP2nYikNEVRB_URaeWRAUCMQmJw5BYQ&s","specs":"Intel i5 • 8GB • 512GB • 15.6\" FHD"}'>
+                  <img class="product-img" src="  https://ace-comm.com/wp-content/uploads/2022/05/ezgif.com-gif-maker-4.jpg" alt="Dell Inspiron 15">
+                  <div class="card-body">
+                    <h6 class="card-title">Dell Inspiron 15 5510</h6>
+                    <p class="mb-1 small text-muted">Intel i5 • 8GB • 512GB • 15.6" FHD</p>
+                    <div class="d-flex justify-content-between align-items-center">
+                      <div class="price">PKR 145,000</div>
+                      <button class="btn btn-sm btn-buy buy-btn">Buy Now</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Alienware m15 -->
+              <div class="col-sm-6 col-md-4">
+                <div class="card card-product" data-prod='{"brand":"Dell","title":"Alienware m15 R6","price":"520000","img":"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ5tFhGoqbLc-XQI_v574Hzalp_BJ87MCBNRA&s","specs":"Intel Core i7 • RTX 3070 • 16GB • 1TB"}'>
+                  <img class="product-img" src="  https://m.media-amazon.com/images/I/71J1lHBTo3L.jpg_BO30,255,255,255_UF900,850_SR1910,1000,0,C_QL100_.jpg" alt="Alienware m15">
+                  <div class="card-body">
+                    <h6 class="card-title">Alienware m15 R6</h6>
+                    <p class="mb-1 small text-muted">Intel i7 • RTX 3070 • 16GB • 1TB</p>
+                    <div class="d-flex justify-content-between align-items-center">
+                      <div class="price">PKR 520,000</div>
+                      <button class="btn btn-sm btn-buy buy-btn">Buy Now</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Latitude 7420 -->
+              <div class="col-sm-6 col-md-4">
+                <div class="card card-product" data-prod='{"brand":"Dell","title":"Dell Latitude 7420","price":"210000","img":"https://wise-tech.com.pk/wp-content/uploads/2024/08/Dell-Latitude-7420-Front-800x800.png.webp","specs":"Intel Core i5 • 8GB • 256GB • Business Ultrabook"}'>
+                  <img class="product-img" src="https://cdn.myrapidtrack.com/products/images/1715357654255727371.jpg" alt="Latitude">
+                  <div class="card-body">
+                    <h6 class="card-title">Dell Latitude 7420</h6>
+                    <p class="mb-1 small text-muted">Intel i5 • 8GB • 256GB • Business Ultrabook</p>
+                    <div class="d-flex justify-content-between align-items-center">
+                      <div class="price">PKR 210,000</div>
+                      <button class="btn btn-sm btn-buy buy-btn">Buy Now</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- UltraSharp U2720Q -->
+              <div class="col-sm-6 col-md-4">
+                <div class="card card-product" data-prod='{"brand":"Dell","title":"Dell UltraSharp U2720Q","price":"120000","img":"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT4mAolC1E7sK8phrq2pl3_5QzKyT9Al_5F6A&s","specs":"27\\\" 4K IPS • USB-C • Colour accurate"}'>
+                  <img class="product-img" src="https://www.driversupport.com/wp-content/uploads/2024/05/KB-Dell-UltraSharp-U2720Q-1.jpg" alt="UltraSharp">
+                  <div class="card-body">
+                    <h6 class="card-title">Dell UltraSharp U2720Q</h6>
+                    <p class="mb-1 small text-muted">27" 4K IPS • USB-C • Colour accurate</p>
+                    <div class="d-flex justify-content-between align-items-center">
+                      <div class="price">PKR 120,000</div>
+                      <button class="btn btn-sm btn-buy buy-btn">Buy Now</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div> <!-- Dell row end -->
+          </div>
+
+          <!-- HP -->
+          <div id="hp" class="mb-4 section-hp">
+            <h5 class="section-title mb-3">HP</h5>
+            <div class="row gy-3">
+              <div class="col-sm-6 col-md-4">
+                <div class="card card-product" data-prod='{"brand":"HP","title":"HP Spectre x360 14","price":"345000","img":"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRNqmn3J1_98AR3pS7SZbf1SLN3eojmA7YLvw&s","specs":"Intel i7 • 16GB • 512GB • 13.5\\\" OLED"}'>
+                  <img class="product-img" src="https://m.media-amazon.com/images/I/61Qk0Q8u19L.jpg_BO30,255,255,255_UF900,850_SR1910,1000,0,C_QL100_.jpg" alt="HP Spectre">
+                  <div class="card-body">
+                    <h6 class="card-title">HP Spectre x360 14</h6>
+                    <p class="mb-1 small text-muted">Intel i7 • 16GB • 512GB • 13.5" OLED</p>
+                    <div class="d-flex justify-content-between align-items-center">
+                      <div class="price">PKR 345,000</div>
+                      <button class="btn btn-sm btn-buy buy-btn">Buy Now</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-sm-6 col-md-4">
+                <div class="card card-product" data-prod='{"brand":"HP","title":"HP Pavilion 15","price":"139000","img":"https://centurycomputerpk.com/wp-content/uploads/2023/08/HP-Pavilion-15-EG-pk-430x252.png","specs":"AMD Ryzen 5 • 8GB • 512GB • 15.6\\\" FHD"}'>
+                  <img class="product-img" src="https://5.imimg.com/data5/SELLER/Default/2025/8/538868429/MA/KO/CY/118637304/hp-pavilion-15-amd-ryzen-5-5625u-15-6-inch-39-6-cm-fhd-16gb-ddr4-512gb-ssd-amd-radeon-graphics-fpr-b.png" alt="HP Pavilion">
+                  <div class="card-body">
+                    <h6 class="card-title">HP Pavilion 15</h6>
+                    <p class="mb-1 small text-muted">AMD Ryzen 5 • 8GB • 512GB • 15.6" FHD</p>
+                    <div class="d-flex justify-content-between align-items-center">
+                      <div class="price">PKR 139,000</div>
+                      <button class="btn btn-sm btn-buy buy-btn">Buy Now</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-sm-6 col-md-4">
+                <div class="card card-product" data-prod='{"brand":"HP","title":"HP Omen 16","price":"270000","img":"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTLReQs5Tx7VdfGt464UwYRtAQ52c3js_rqJQ&s","specs":"Intel i7 • RTX 3060 • 16GB • 512GB"}'>
+                  <img class="product-img" src="https://m.media-amazon.com/images/I/81qVGOwk1qL.jpg_BO30,255,255,255_UF900,850_SR1910,1000,0,C_QL100_.jpg" alt="HP Omen">
+                  <div class="card-body">
+                    <h6 class="card-title">HP Omen 16</h6>
+                    <p class="mb-1 small text-muted">Intel i7 • RTX 3060 • 16GB • 512GB</p>
+                    <div class="d-flex justify-content-between align-items-center">
+                      <div class="price">PKR 270,000</div>
+                      <button class="btn btn-sm btn-buy buy-btn">Buy Now</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-sm-6 col-md-4">
+                <div class="card card-product" data-prod='{"brand":"HP","title":"HP Envy x360","price":"220000","img":"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcST8gGK9jP-ftuTh_8GwPO3NX2ST0hrrbCxUg&s","specs":"AMD Ryzen 7 • 16GB • 512GB • 13\\\""}'>
+                  <img class="product-img" src="https://www.hp.com/content/dam/sites/worldwide/personal-computers/consumer/laptops-and-2-n-1s/envy/redesign/HP_Envyx360_15.6_Intel_NightfallBlack_desktop@2x.jpg" alt="HP Envy">
+                  <div class="card-body">
+                    <h6 class="card-title">HP Envy x360</h6>
+                    <p class="mb-1 small text-muted">AMD Ryzen 7 • 16GB • 512GB • 13"</p>
+                    <div class="d-flex justify-content-between align-items-center">
+                      <div class="price">PKR 220,000</div>
+                      <button class="btn btn-sm btn-buy buy-btn">Buy Now</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-sm-6 col-md-4">
+                <div class="card card-product" data-prod='{"brand":"HP","title":"HP LaserJet Pro M404","price":"48000","img":"https://hp.widen.net/content/ikce5f2ejw/webp/ikce5f2ejw.png?w=573&h=430&dpi=72&color=ffffff00","specs":"Mono Laser Printer • Fast Printing"}'>
+                  <img class="product-img" src="https://static.webx.pk/files/19643/Images/Thumbnails-Large/l3210-2-19643-0-040722055052831.jpg" alt="HP LaserJet">
+                  <div class="card-body">
+                    <h6 class="card-title">HP LaserJet Pro M404</h6>
+                    <p class="mb-1 small text-muted">Mono Laser Printer • Fast Printing</p>
+                    <div class="d-flex justify-content-between align-items-center">
+                      <div class="price">PKR 48,000</div>
+                      <button class="btn btn-sm btn-buy buy-btn">Buy Now</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div> <!-- HP row end -->
+          </div>
+
+          <!-- APPLE -->
+          <div id="apple" class="mb-4 section-apple">
+            <h5 class="section-title mb-3">Apple</h5>
+            <div class="row gy-3">
+              <div class="col-sm-6 col-md-4">
+                <div class="card card-product" data-prod='{"brand":"Apple","title":"MacBook Air M2","price":"295000","img":"https://ke.jumia.is/unsafe/fit-in/500x500/filters:fill(white)/product/07/8189472/1.jpg?4129","specs":"Apple M2 • 8GB • 512GB • 13.6\\\" Retina"}'>
+                  <img class="product-img" src="https://m.media-amazon.com/images/I/6100yl4aJ0L.jpg_BO30,255,255,255_UF900,850_SR1910,1000,0,C_QL100_.jpg" alt="MacBook Air">
+                  <div class="card-body">
+                    <h6 class="card-title">MacBook Air M2</h6>
+                    <p class="mb-1 small text-muted">Apple M2 • 8GB • 512GB • 13.6" Retina</p>
+                    <div class="d-flex justify-content-between align-items-center">
+                      <div class="price">PKR 295,000</div>
+                      <button class="btn btn-sm btn-buy buy-btn">Buy Now</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-sm-6 col-md-4">
+                <div class="card card-product" data-prod='{"brand":"Apple","title":"MacBook Pro 14 (M1 Pro)","price":"520000","img":"https://goldencamera.pk/wp-content/uploads/2025/01/apple_mkgp3ll_a_14_2_macbook_pro_with_1634584510_1668197.jpg.webp","specs":"Apple M1 Pro • 16GB • 512GB • 14\\\""}'>
+                  <img class="product-img" src="https://appleshop.com.pk/wp-content/uploads/2021/10/mbp14-spacegray-gallery.jpg" alt="MacBook Pro">
+                  <div class="card-body">
+                    <h6 class="card-title">MacBook Pro 14 (M1 Pro)</h6>
+                    <p class="mb-1 small text-muted">Apple M1 Pro • 16GB • 512GB • 14"</p>
+                    <div class="d-flex justify-content-between align-items-center">
+                      <div class="price">PKR 520,000</div>
+                      <button class="btn btn-sm btn-buy buy-btn">Buy Now</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-sm-6 col-md-4">
+                <div class="card card-product" data-prod='{"brand":"Apple","title":"iPad Pro 12.9 (M2)","price":"280000","img":"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRGH8kYl7XR6ILAt3V_aGjF_kK2I5PXH_UHfw&s","specs":"Apple M2 • 12.9\\\" Liquid Retina • 128GB"}'>
+                  <img class="product-img" src="https://tech4u.pk/wp-content/uploads/2025/08/1-apple-ipad-air-7-m3-chip-apple-store-in-pakistan-tech4u.pk_-400x225.webp" alt="iPad Pro">
+                  <div class="card-body">
+                    <h6 class="card-title">iPad Pro 12.9" (M2)</h6>
+                    <p class="mb-1 small text-muted">Apple M2 • 12.9" Liquid Retina • 128GB</p>
+                    <div class="d-flex justify-content-between align-items-center">
+                      <div class="price">PKR 280,000</div>
+                      <button class="btn btn-sm btn-buy buy-btn">Buy Now</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+            
+              <div class="col-sm-6 col-md-4">
+                <div class="card card-product" data-prod='{"brand":"Apple","title":"iPhone 14 Pro","price":"265000","img":"https://static-media.laptopoutlet.co.uk/catalog/product/4/c/4c76a48d071885b8322d0a584b02da67.jpg?height=650","specs":"A16 Bionic • 128GB • 6.1\\\""}'>
+                  <img class="product-img" src="https://m.media-amazon.com/images/I/51PNqMth7kL.jpg_BO30,255,255,255_UF900,850_SR1910,1000,0,C_QL100_.jpg" alt="iPhone 14 Pro">
+                  <div class="card-body">
+                    <h6 class="card-title">iPhone 14 Pro</h6>
+                    <p class="mb-1 small text-muted">A16 Bionic • 128GB • 6.1"</p>
+                    <div class="d-flex justify-content-between align-items-center">
+                      <div class="price">PKR 265,000</div>
+                      <button class="btn btn-sm btn-buy buy-btn">Buy Now</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-sm-6 col-md-4">
+                <div class="card card-product" data-prod='{"brand":"Apple","title":"AirPods Pro (2nd gen)","price":"45000","img":"https://www.cnet.com/a/img/resize/b2c074af0ce088b5925e9e3bad023bac2b8701ea/hub/2023/09/26/cdecf7b6-069e-48bf-9046-133efae96eca/airpods-pro-2-usb-c-blue-background.jpg?auto=webp&fit=crop&height=362&width=644","specs":"Active Noise Cancellation • MagSafe"}'>
+                  <img class="product-img" src="https://m.media-amazon.com/images/I/71zny7BTRlL.jpg_BO30,255,255,255_UF900,850_SR1910,1000,0,C_QL100_.jpg" alt="AirPods Pro">
+                  <div class="card-body">
+                    <h6 class="card-title">AirPods Pro (2nd gen)</h6>
+                    <p class="mb-1 small text-muted">Active Noise Cancellation • MagSafe</p>
+                    <div class="d-flex justify-content-between align-items-center">
+                      <div class="price">PKR 45,000</div>
+                      <button class="btn btn-sm btn-buy buy-btn">Buy Now</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div> <!-- Apple end -->
+          </div>
+          <!-- LG -->
+          <div id="lg" class="mb-4 section-lg">
+            <h5 class="section-title mb-3">LG</h5>
+            <div class="row gy-3">
+              <div class="col-sm-6 col-md-4">
+                <div class="card card-product" data-prod='{"brand":"LG","title":"LG UltraGear 27GN95","price":"150000","img":"https://www.lg.com/bd/images/consumer-monitors/md07531528/Feature/27GN950-B_UltraGear-Gaming-Monitors_09_02_2_Sphere_Lighting_Video_Sync_M.jpg","specs":"27\" 4K • 144Hz • IPS"}'>
+                  <img class="product-img" src="https://m.media-amazon.com/images/I/91KCKmfgCoL.jpg_BO30,255,255,255_UF900,850_SR1910,1000,0,C_QL100_.jpg" alt="LG UltraGear">
+                  <div class="card-body">
+                    <h6 class="card-title">LG UltraGear 27GN95</h6>
+                    <p class="mb-1 small text-muted">27" 4K • 144Hz • IPS</p>
+                    <div class="d-flex justify-content-between align-items-center">
+                      <div class="price">PKR 150,000</div>
+                      <button class="btn btn-sm btn-buy buy-btn">Buy Now</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-sm-6 col-md-4">
+                <div class="card card-product" data-prod='{"brand":"LG","title":"LG Gram 17","price":"420000","img":"https://multimedia.bbycastatic.ca/multimedia/products/500x500/164/16499/16499967.jpeg","specs":"Intel i7 • 16GB • 1TB • 17\" Lightweight"}'>
+                  <img class="product-img" src="https://m.media-amazon.com/images/I/81inFqt1MiL.jpg_BO30,255,255,255_UF900,850_SR1910,1000,0,C_QL100_.jpg" alt="LG Gram">
+                  <div class="card-body">
+                    <h6 class="card-title">LG Gram 17</h6>
+                    <p class="mb-1 small text-muted">Intel i7 • 16GB • 1TB • 17" Lightweight</p>
+                    <div class="d-flex justify-content-between align-items-center">
+                      <div class="price">PKR 420,000</div>
+                      <button class="btn btn-sm btn-buy buy-btn">Buy Now</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-sm-6 col-md-4">
+                <div class="card card-product" data-prod='{"brand":"LG","title":"LG OLED C1 65","price":"420000","img":"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS5snafNXN5SVMfi6pjGFY-LxfSBP1fARJMN53Pwc8EsPYDZXyxSXrYCeok8hPziOxdopQ&usqp=CAU","specs":"65\" OLED 4K • HDR • Smart TV"}'>
+                  <img class="product-img" src="https://media.4rgos.it/i/Argos/7567481_R_Z001A?w=750&h=440&qlt=70" alt="LG OLED">
+                  <div class="card-body">
+                    <h6 class="card-title">LG OLED C1 65"</h6>
+                    <p class="mb-1 small text-muted">65" OLED 4K • HDR • Smart TV</p>
+                    <div class="d-flex justify-content-between align-items-center">
+                      <div class="price">PKR 420,000</div>
+                      <button class="btn btn-sm btn-buy buy-btn">Buy Now</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-sm-6 col-md-4">
+                <div class="card card-product" data-prod='{"brand":"LG","title":"LG Soundbar SN8Y","price":"95000","img":"https://manuals.plus/wp-content/uploads/2022/05/LG-SN8Y-Wi-Fi-Sound-Bar-PRODUCT.jpg","specs":"Dolby Atmos • Wireless Subwoofer"}'>
+                  <img class="product-img" src="https://manuals.plus/wp-content/uploads/2022/05/LG-SN8Y-Wi-Fi-Sound-Bar-FEATURES.jpg" alt="LG Soundbar">
+                  <div class="card-body">
+                    <h6 class="card-title">LG Soundbar SN8Y</h6>
+                    <p class="mb-1 small text-muted">Dolby Atmos • Wireless Subwoofer</p>
+                    <div class="d-flex justify-content-between align-items-center">
+                      <div class="price">PKR 95,000</div>
+                      <button class="btn btn-sm btn-buy buy-btn">Buy Now</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-sm-6 col-md-4">
+                <div class="card card-product" data-prod='{"brand":"LG","title":"LG 24MP88HV","price":"32000","img":"https://media.us.lg.com/transform/ecomm-PDPGalleryThumbnail-350x350/4f153e18-4d7f-4626-bd97-943b74ee3ce2/md05600872-Z01-jpg?io=transform:fill,width:1536","specs":"24\" IPS • Full HD"}'>
+                  <img class="product-img" src="https://dhlend.com/wp-content/uploads/2024/10/man-hinh-may-tinh-lg.png" alt="LG Monitor 24">
+                  <div class="card-body">
+                    <h6 class="card-title">LG 24MP88HV</h6>
+                    <p class="mb-1 small text-muted">24" IPS • Full HD</p>
+                    <div class="d-flex justify-content-between align-items-center">
+                      <div class="price">PKR 32,000</div>
+                      <button class="btn btn-sm btn-buy buy-btn">Buy Now</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div> <!-- LG end -->
+          </div>
+
+          <!-- CANON -->
+          <div id="canon" class="mb-4 section-canon">
+            <h5 class="section-title mb-3">Canon</h5>
+            <div class="row gy-3">
+              <div class="col-sm-6 col-md-4">
+                <div class="card card-product" data-prod='{"brand":"Canon","title":"Canon EOS 90D","price":"215000","img":"hhttps://shotkit.com/wp-content/uploads/bb-plugin/cache/canon_eos_90d--landscape-f04ec76f3516f9869d54a25d66e64851-zybravgx2q47.jpeg","specs":"32.5MP APS-C • 4K Video • DSLR"}'>
+                  <img class="product-img" src="https://mahersphoto.ie/cdn/shop/products/Untitled-1_0003_1566949680_1502488_600x.jpg?v=1618502420" alt="Canon EOS 90D">
+                  <div class="card-body">
+                    <h6 class="card-title">Canon EOS 90D</h6>
+                    <p class="mb-1 small text-muted">32.5MP APS-C • 4K Video • DSLR</p>
+                    <div class="d-flex justify-content-between align-items-center">
+                      <div class="price">PKR 215,000</div>
+                      <button class="btn btn-sm btn-buy buy-btn">Buy Now</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-sm-6 col-md-4">
+                <div class="card card-product" data-prod='{"brand":"Canon","title":"Canon EOS R7","price":"255000","img":"https://goldencamera.pk/wp-content/uploads/2025/01/canon_eos_r7_mirrorless_camera_1653351620_1707911.webp","specs":"APS-C Mirrorless • 32.5MP • 4K"}'>
+                  <img class="product-img" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSjugdaIq0ZhqvFTi861GQkp6t5UeeTy9yw3nFVnLscNcNSIrXdPCoMEjZ9d3ac3ZuVons&usqp=CAU" alt="Canon EOS R7">
+                  <div class="card-body">
+                    <h6 class="card-title">Canon EOS R7</h6>
+                    <p class="mb-1 small text-muted">APS-C Mirrorless • 32.5MP • 4K</p>
+                    <div class="d-flex justify-content-between align-items-center">
+                      <div class="price">PKR 255,000</div>
+                      <button class="btn btn-sm btn-buy buy-btn">Buy Now</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-sm-6 col-md-4">
+                <div class="card card-product" data-prod='{"brand":"Canon","title":"PowerShot G7 X Mark III","price":"125000","img":"https://static01.galaxus.com/productimages/7/0/5/2/2/3/9/6/8/9/3/9/4/0/8/1/4/1/3/b03f5880-7b8f-4898-a265-e7dded8c76f0.jpg_720.jpeg","specs":"Compact vlogging camera • 20.1MP"}'>
+                  <img class="product-img" src="https://static01.galaxus.com/productimages/7/0/5/2/2/3/9/6/8/9/3/9/4/0/8/1/4/1/3/b03f5880-7b8f-4898-a265-e7dded8c76f0.jpg_720.jpeg" alt="PowerShot G7 X">
+                  <div class="card-body">
+                    <h6 class="card-title">PowerShot G7 X Mark III</h6>
+                    <p class="mb-1 small text-muted">Compact vlogging camera • 20.1MP</p>
+                    <div class="d-flex justify-content-between align-items-center">
+                      <div class="price">PKR 125,000</div>
+                      <button class="btn btn-sm btn-buy buy-btn">Buy Now</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-sm-6 col-md-4">
+                <div class="card card-product" data-prod='{"brand":"Canon","title":"Canon PIXMA TS8350","price":"42000","img":"https://media.currys.biz/i/currysprod/10259481_002?$l-large$&fmt=auto","specs":"All-in-one Photo Printer • Wireless"}'>
+                  <img class="product-img" src="https://media.currys.biz/i/currysprod/10259481_002?$l-large$&fmt=auto" alt="PIXMA">
+                  <div class="card-body">
+                    <h6 class="card-title">Canon PIXMA TS8350</h6>
+                    <p class="mb-1 small text-muted">All-in-one Photo Printer • Wireless</p>
+                    <div class="d-flex justify-content-between align-items-center">
+                      <div class="price">PKR 42,000</div>
+                      <button class="btn btn-sm btn-buy buy-btn">Buy Now</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-sm-6 col-md-4">
+                <div class="card card-product" data-prod='{"brand":"Canon","title":"Canon RF 24-105mm Lens","price":"120000","img":"https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?w=900&q=80&auto=format&fit=crop","specs":"Standard Zoom • f/4"}'>
+                  <img class="product-img" src="https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?w=900&q=80&auto=format&fit=crop" alt="RF Lens">
+                  <div class="card-body">
+                    <h6 class="card-title">Canon RF 24-105mm Lens</h6>
+                    <p class="mb-1 small text-muted">Standard Zoom • f/4</p>
+                    <div class="d-flex justify-content-between align-items-center">
+                      <div class="price">PKR 120,000</div>
+                      <button class="btn btn-sm btn-buy buy-btn">Buy Now</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div> <!-- Canon end -->
+          </div>
+
+          <!-- ACCESSORIES -->
+          <div id="accessories" class="mb-4 section-acc">
+            <h5 class="section-title mb-3">Accessories</h5>
+            <div class="row gy-3">
+              <div class="col-sm-6 col-md-4">
+                <div class="card card-product" data-prod='{"brand":"Accessories","title":"Logitech MX Master 3","price":"18500","img":"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSCTWqy5tmcHQhUZuuZKgU2YazmNmb-kZPzzQ&s","specs":"Wireless Mouse • Ergonomic • Bluetooth"}'>
+                  <img class="product-img" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSCTWqy5tmcHQhUZuuZKgU2YazmNmb-kZPzzQ&s" alt="MX Master 3">
+                  <div class="card-body">
+                    <h6 class="card-title">Logitech MX Master 3</h6>
+                    <p class="mb-1 small text-muted">Wireless Mouse • Ergonomic • Bluetooth</p>
+                    <div class="d-flex justify-content-between align-items-center">
+                      <div class="price">PKR 18,500</div>
+                      <button class="btn btn-sm btn-buy buy-btn">Buy Now</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-sm-6 col-md-4">
+                <div class="card card-product" data-prod='{"brand":"Accessories","title":"Razer BlackWidow V3","price":"22000","img":"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS9MjSM4a5pKkopkr7DKomLQJwndhyG6aUEwQ&s","specs":"Mechanical Gaming Keyboard • RGB"}'>
+                  <img class="product-img" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS9MjSM4a5pKkopkr7DKomLQJwndhyG6aUEwQ&s" alt="Razer Keyboard">
+                  <div class="card-body">
+                    <h6 class="card-title">Razer BlackWidow V3</h6>
+                    <p class="mb-1 small text-muted">Mechanical Gaming Keyboard • RGB</p>
+                    <div class="d-flex justify-content-between align-items-center">
+                      <div class="price">PKR 22,000</div>
+                      <button class="btn btn-sm btn-buy buy-btn">Buy Now</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-sm-6 col-md-4">
+                <div class="card card-product" data-prod='{"brand":"Accessories","title":"Samsung T7 1TB SSD","price":"28000","img":"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSiIg4uLo30xyNvddzyz8JFpjM_7F3NJbKtEWEaKhdN8h38Tasi0_JSecx6d0vDFz1JLPg&usqp=CAU","specs":"Portable SSD • USB-C • 1TB"}'>
+                  <img class="product-img" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSiIg4uLo30xyNvddzyz8JFpjM_7F3NJbKtEWEaKhdN8h38Tasi0_JSecx6d0vDFz1JLPg&usqp=CAU" alt="Samsung T7">
+                  <div class="card-body">
+                    <h6 class="card-title">Samsung T7 1TB SSD</h6>
+                    <p class="mb-1 small text-muted">Portable SSD • USB-C • 1TB</p>
+                    <div class="d-flex justify-content-between align-items-center">
+                      <div class="price">PKR 28,000</div>
+                      <button class="btn btn-sm btn-buy buy-btn">Buy Now</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-sm-6 col-md-4">
+                <div class="card card-product" data-prod='{"brand":"Accessories","title":"JBL Tune 510BT","price":"7800","img":"https://images.unsplash.com/photo-1546435770-a3e426bf472b?w=900&q=80&auto=format&fit=crop","specs":"On-ear Wireless Headphones • 40hr battery"}'>
+                  <img class="product-img" src="https://images.unsplash.com/photo-1546435770-a3e426bf472b?w=900&q=80&auto=format&fit=crop" alt="JBL Tune">
+                  <div class="card-body">
+                    <h6 class="card-title">JBL Tune 510BT</h6>
+                    <p class="mb-1 small text-muted">On-ear Wireless Headphones • 40hr battery</p>
+                    <div class="d-flex justify-content-between align-items-center">
+                      <div class="price">PKR 7,800</div>
+                      <button class="btn btn-sm btn-buy buy-btn">Buy Now</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-sm-6 col-md-4">
+                <div class="card card-product" data-prod='{"brand":"Accessories","title":"Belkin USB-C Charger 65W","price":"5500","img":"https://computerspace.in/cdn/shop/products/NewProject_12_5576a84b-728c-4ff7-9332-a472ed2e9344.jpg?v=1698905971&width=1946","specs":"Fast Charger • Power Delivery"}'>
+                  <img class="product-img" src="https://computerspace.in/cdn/shop/products/NewProject_12_5576a84b-728c-4ff7-9332-a472ed2e9344.jpg?v=1698905971&width=1946" alt="Belkin Charger">
+                  <div class="card-body">
+                    <h6 class="card-title">Belkin USB-C Charger 65W</h6>
+                    <p class="mb-1 small text-muted">Fast Charger • Power Delivery</p>
+                    <div class="d-flex justify-content-between align-items-center">
+                      <div class="price">PKR 5,500</div>
+                      <button class="btn btn-sm btn-buy buy-btn">Buy Now</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div> 
+          </div>
+<!-- checkout drawer --> 
+  <div id="checkoutDrawer" class="checkout-drawer">
+  
+  <!-- Header -->
+  <div class="drawer-header d-flex justify-content-between align-items-center">
+    <h4 class="fw-bold">Checkout</h4>
+    <button class="btn-close" id="closeDrawer"></button>
+  </div>
+
+  <!-- Cart Items -->
+  <div id="cartItems" class="cart-items mb-3"></div>
+  <hr>
+
+  <!-- Total -->
+  <div class="d-flex justify-content-between mb-3">
+    <strong>Total:</strong>
+    <strong id="cartTotal">PKR 0</strong>
+  </div>
+
+  <!-- Customer Info -->
+  <h5 class="mt-3 mb-2">Customer Information</h5>
+
+  <input type="text" id="custName" class="form-control mb-2" placeholder="Full Name*" required>
+  <input type="text" id="custPhone" class="form-control mb-2" placeholder="Phone Number*" required>
+  <input type="email" id="custEmail" class="form-control mb-3" placeholder="Email (optional)">
+
+  <!-- Delivery Address -->
+  <h5 class="mt-3 mb-2">Delivery Address</h5>
+
+  <input type="text" id="city" class="form-control mb-2" placeholder="City*" required>
+  <input type="text" id="area" class="form-control mb-2" placeholder="Area / Block*" required>
+  
+  <div class="d-flex mb-2">
+    <input type="text" id="house" class="form-control me-2" placeholder="House No.*">
+    <input type="text" id="street" class="form-control" placeholder="Street No.*">
+  </div>
+
+  <textarea class="form-control mb-3" id="landmark" rows="2" placeholder="Nearest Landmark (optional)"></textarea>
+
+  <!-- Payment Method -->
+  <h5 class="mt-3 mb-2">Payment Method</h5>
+
+  <select class="form-select mb-3" id="paymentMethod">
+    <option value="cash" selected>Cash on Delivery</option>
+    <option value="card">Credit / Debit Card</option>
+  </select>
+
+  <!-- Card Details -->
+  <div id="cardDetails" class="card-details">
+    <div class="mb-2 d-flex align-items-center">
+      <img src="https://img.icons8.com/color/48/000000/visa.png" id="visaIcon" class="card-icon">
+      <img src="https://img.icons8.com/color/48/000000/mastercard-logo.png" id="masterIcon" class="card-icon ms-2">
+      <img src="https://img.icons8.com/color/48/000000/amex.png" id="amexIcon" class="card-icon ms-2">
+    </div>
+    <input type="text" id="cardNumber" class="form-control mb-2" placeholder="Card Number">
+    <div class="d-flex mb-2">
+      <input type="text" id="cardExpiry" class="form-control me-2" placeholder="MM/YY">
+      <input type="text" id="cardCVV" class="form-control" placeholder="CVV">
+    </div>
+    <input type="text" id="cardName" class="form-control" placeholder="Cardholder Name">
+  </div>
+
+  <!-- Buttons -->
+  <button class="btn btn-success w-100 mt-3 mb-2" id="checkoutBtn">Place Order</button>
+
+</div>
+  <!-- service -->
+   <h4>Services</h4>
+  <section class="container py-5" id="services">
+    <h2 class="section-title">Free Installation & Repair</h2>
+    <div class="row g-4 mt-3">
+
+      <!-- Free Installation -->
+      <div class="col-md-6 col-lg-3">
+        <div class="p-4 bg-white rounded-4 shadow-sm text-center service-card">
+          <div class="mb-3 service-icon">💻</div>
+          <h5 class="mb-2">Free Installation</h5>
+          <p>Setup for computers, laptops, and CCTV systems. Our technicians ensure devices are configured correctly and
+            ready to use.</p>
+          <a href="service-installation.html" class="btn btn-outline-primary btn-sm mt-2">Learn More</a>
+        </div>
+      </div>
+
+      <!-- On-site Repair -->
+      <div class="col-md-6 col-lg-3">
+        <div class="p-4 bg-white rounded-4 shadow-sm text-center service-card">
+          <div class="mb-3 service-icon">🛠️</div>
+          <h5 class="mb-2">On-site Repair</h5>
+          <p>Hardware and software troubleshooting for laptops, PCs, and networking devices. Same-day repair services to
+            minimize downtime.</p>
+          <a href="service-repair.html" class="btn btn-outline-primary btn-sm mt-2">Learn More</a>
+        </div>
+      </div>
+
+      <!-- Genuine Parts -->
+      <div class="col-md-6 col-lg-3">
+        <div class="p-4 bg-white rounded-4 shadow-sm text-center service-card">
+          <div class="mb-3 service-icon">🔧</div>
+          <h5 class="mb-2">Genuine Parts</h5>
+          <p>Branded replacement parts for laptops, desktops, printers, and networking devices. Ensure quality and
+            compatibility with TechStore products.</p>
+          <a href="service-parts.html" class="btn btn-outline-primary btn-sm mt-2">Learn More</a>
+        </div>
+      </div>
+
+      <!-- Data Backup -->
+      <div class="col-md-6 col-lg-3">
+        <div class="p-4 bg-white rounded-4 shadow-sm text-center service-card">
+          <div class="mb-3 service-icon">💾</div>
+          <h5 class="mb-2">Data Backup</h5>
+          <p>Secure backup and migration of your important files. Protect against data loss with cloud or local backup
+            solutions.</p>
+          <a href="service-backup.html" class="btn btn-outline-primary btn-sm mt-2">Learn More</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CALL TO ACTION -->
+  <section class="py-5 text-center bg-primary text-white">
+    <div class="container">
+      <h3>Need Assistance?</h3>
+      <p>Contact our support team for custom IT solutions or any service inquiries.</p>
+      <a href="contact.html" class="btn btn-light btn-lg mt-2">Contact Us</a>
+    </div>
+  </section>
+  <section class="section bg-white" id="about">
+    <div class="container">
+      <h2>Our Story</h2>
+      <p>Founded in 2015, TechStore has become a trusted provider of branded IT equipment and professional installation
+        & repair services. Our goal has always been to simplify technology for homes and businesses, ensuring
+        high-quality products with reliable support.</p>
+
+      <h2>Our Mission</h2>
+      <p>To deliver top-tier IT solutions, empower our customers with professional guidance, and ensure seamless
+        after-sales service for every product we sell.</p>
+
+      <h2>Our Vision</h2>
+      <p>To be the leading IT service and retail provider in Pakistan, recognized for trust, reliability, and
+        exceptional customer experience.</p>
+
+      <h2>Our Values</h2>
+      <ul>
+        <li><strong>Customer First:</strong> We prioritize customer satisfaction above all.</li>
+        <li><strong>Integrity:</strong> Honest and transparent business practices.</li>
+        <li><strong>Innovation:</strong> Embracing new technology to provide smarter solutions.</li>
+        <li><strong>Reliability:</strong> Dependable service and high-quality products.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- TEAM SECTION -->
+  <section class="section">
+    <div class="container">
+      <h2>Meet Our Team</h2>
+      <div class="row">
+        <div class="col-md-3 team-member">
+          <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="CEO">
+          <h5>Ali Khan</h5>
+          <p>Founder & CEO</p>
+        </div>
+        <div class="col-md-3 team-member">
+          <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Operations Manager">
+          <h5>Sara Ahmed</h5>
+          <p>Operations Manager</p>
+        </div>
+        <div class="col-md-3 team-member">
+          <img src="https://randomuser.me/api/portraits/men/45.jpg" alt="Lead Technician">
+          <h5>Omar Farooq</h5>
+          <p>Lead Technician</p>
+        </div>
+        <div class="col-md-3 team-member">
+          <img src="https://randomuser.me/api/portraits/women/50.jpg" alt="Customer Support">
+          <h5>Aisha Malik</h5>
+          <p>Customer Support</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- review -->
+  <section class="section" id="review">
+    <div class="container">
+      <h2>What Our Customers Say</h2>
+      <div class="row g-4 justify-content-center mt-4">
+
+        <div class="col-md-4">
+          <div class="review-card">
+            <img src="https://randomuser.me/api/portraits/women/32.jpg" alt="Aisha">
+            <div class="review-stars">⭐⭐⭐⭐⭐</div>
+            <p class="review-text">"Quick setup and excellent support. The team was very professional and helpful
+              throughout the process." — Aisha</p>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="review-card">
+            <img src="https://randomuser.me/api/portraits/men/45.jpg" alt="Omar">
+            <div class="review-stars">⭐⭐⭐⭐</div>
+            <p class="review-text">"Great product selection and fast delivery. I am very satisfied with my purchase." —
+              Omar</p>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="review-card">
+            <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Sarah">
+            <div class="review-stars">⭐⭐⭐⭐⭐</div>
+            <p class="review-text">"Professional repair service. They fixed my laptop quickly and efficiently." — Sarah
+            </p>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="review-card">
+            <img src="https://randomuser.me/api/portraits/men/34.jpg" alt="Hassan">
+            <div class="review-stars">⭐⭐⭐⭐⭐</div>
+            <p class="review-text">"Excellent customer support and high-quality products. Highly recommend TechStore!" —
+              Hassan</p>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="review-card">
+            <img src="https://randomuser.me/api/portraits/women/36.jpg" alt="Fatima">
+            <div class="review-stars">⭐⭐⭐⭐</div>
+            <p class="review-text">"Very satisfied with their installation service. Friendly and skilled team." — Fatima
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ SECTIONS -->
+   
+  <section class="faq-section py-5" id="faqs">
+<h4 style="text-align: center; color: #059669;">FAQs</h4>
+    <!-- General FAQs -->
+    <div class="faq-category">
+      <h3>General Questions</h3>
+      <div class="accordion" id="faqGeneral">
+        <div class="accordion-item">
+          <h2 class="accordion-header" id="gen1">
+            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faqG1">Do you
+              provide free installation?</button>
+          </h2>
+          <div id="faqG1" class="accordion-collapse collapse show" data-bs-parent="#faqGeneral">
+            <div class="accordion-body">Yes — free installation is included with eligible purchases. Terms apply. Our
+              technicians ensure your device is set up correctly and safely.</div>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <h2 class="accordion-header" id="gen2">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+              data-bs-target="#faqG2">What warranties do you offer?</button>
+          </h2>
+          <div id="faqG2" class="accordion-collapse collapse" data-bs-parent="#faqGeneral">
+            <div class="accordion-body">Warranties vary by manufacturer. We guide you through claims and provide support
+              for repair or replacement as per warranty conditions.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Services FAQs -->
+    <div class="faq-category">
+      <h3>Services & Support</h3>
+      <div class="accordion" id="faqServices">
+        <div class="accordion-item">
+          <h2 class="accordion-header" id="srv1">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+              data-bs-target="#faqS1">How long does an installation take?</button>
+          </h2>
+          <div id="faqS1" class="accordion-collapse collapse" data-bs-parent="#faqServices">
+            <div class="accordion-body">Typically, installations take 30-60 minutes depending on device complexity. Our
+              technicians work efficiently to minimize your downtime.</div>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <h2 class="accordion-header" id="srv2">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+              data-bs-target="#faqS2">Do you provide on-site repair services?</button>
+          </h2>
+          <div id="faqS2" class="accordion-collapse collapse" data-bs-parent="#faqServices">
+            <div class="accordion-body">Yes, our team can visit your location for hardware or software issues, ensuring
+              fast resolution without the need to bring devices to our store.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Payment & Orders FAQs -->
+    <div class="faq-category">
+      <h3>Orders & Payment</h3>
+      <div class="accordion" id="faqOrders">
+        <div class="accordion-item">
+          <h2 class="accordion-header" id="ord1">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+              data-bs-target="#faqO1">Which payment methods do you accept?</button>
+          </h2>
+          <div id="faqO1" class="accordion-collapse collapse" data-bs-parent="#faqOrders">
+            <div class="accordion-body">We accept Cash on Delivery, Bank Transfer, and Credit/Debit Cards. Payment is
+              secure and convenient.</div>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <h2 class="accordion-header" id="ord2">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+              data-bs-target="#faqO2">Can I cancel or modify my order?</button>
+          </h2>
+          <div id="faqO2" class="accordion-collapse collapse" data-bs-parent="#faqOrders">
+            <div class="accordion-body">Orders can be modified or canceled within 24 hours of placement. Contact our
+              support team for assistance.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </section>
+  <!-- CONTACT SECTION -->
+  <section class="section">
+    <div class="container">
+      <h2>Get In Touch</h2>
+        <!-- Contact Form -->
+        
+        <div class="form-container bg-white p-4 rounded-3 shadow-sm">
+          <form id="contactForm">
+            <div class="row mb-3">
+              <div class="col-md-6 mb-3">
+                <label for="ct_name" class="form-label">Name</label>
+                <input type="text" id="ct_name" class="form-control" required>
+              </div>
+              <div class="col-md-6 mb-3">
+                <label for="ct_email" class="form-label">Email</label>
+                <input type="email" id="ct_email" class="form-control" required>
+              </div>
+            </div>
+            <div class="mb-3">
+              <label for="ct_subject" class="form-label">Subject</label>
+              <input type="text" id="ct_subject" class="form-control" required>
+            </div>
+            <div class="mb-3">
+              <label for="ct_msg" class="form-label">Message</label>
+              <textarea id="ct_msg" rows="4" class="form-control" required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary w-100">Send Message</button>
+            <div id="ct_resp" class="mt-2"></div>
+          </form>
+        </div>
+      </div>
+  </section>
+
+  <!-- OFFCANVAS CHECKOUT: Amazon-style Right Drawer -->
+  <div class="offcanvas offcanvas-end" tabindex="-1" id="checkoutDrawer" aria-labelledby="checkoutDrawerLabel"
+    style="width:420px;">
+    <div class="offcanvas-header">
+      <h5 id="checkoutDrawerLabel">Checkout</h5>
+      <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body">
+      <div class="d-flex gap-3 mb-2">
+        <img id="drawer_img" src="" alt="product" style="width:120px;height:90px;object-fit:cover;border-radius:8px;">
+        <div>
+          <h6 id="drawer_title">Product Title</h6>
+          <div class="small text-muted" id="drawer_specs">Specs</div>
+          <div class="mt-2"><strong id="drawer_price">PKR 0</strong></div>
+        </div>
+      </div>
+
+      <hr>
+      <form id="drawerForm">
+        <div class="mb-2"><label class="form-label small">Full name</label><input id="drawer_name" type="text"
+            class="form-control" required></div>
+        <div class="mb-2"><label class="form-label small">Email</label><input id="drawer_email" type="email"
+            class="form-control" required></div>
+        <div class="mb-2"><label class="form-label small">Phone</label><input id="drawer_phone" type="tel"
+            class="form-control" required></div>
+        <div class="mb-2"><label class="form-label small">Quantity</label><input id="drawer_qty" type="number" min="1"
+            value="1" class="form-control" required></div>
+        <div class="mb-2"><label class="form-label small">Address</label><textarea id="drawer_address"
+            class="form-control" rows="2" required></textarea></div>
+        <div class="mb-3">
+          <label class="form-label small">Payment Method</label>
+          <select id="drawer_payment" class="form-select">
+            <option>Cash on Delivery</option>
+            <option>Bank Transfer</option>
+            <option value="card">Credit/Debit Card</option>
+          </select>
+        </div>
+        <!-- Card details for offcanvas drawer (hidden unless payment=card) -->
+        <div id="drawer_cardDetails" class="mb-3" style="display:none;">
+          <div class="mb-2 d-flex align-items-center">
+            <img src="https://img.icons8.com/color/48/000000/visa.png" id="drawer_visaIcon" class="card-icon me-2" style="opacity:.3;">
+            <img src="https://img.icons8.com/color/48/000000/mastercard-logo.png" id="drawer_masterIcon" class="card-icon ms-1 me-2" style="opacity:.3;">
+            <img src="https://img.icons8.com/color/48/000000/amex.png" id="drawer_amexIcon" class="card-icon ms-1" style="opacity:.3;">
+          </div>
+          <input type="text" id="drawer_cardNumber" class="form-control mb-2" placeholder="Card Number">
+          <div class="d-flex mb-2">
+            <input type="text" id="drawer_cardExpiry" class="form-control me-2" placeholder="MM/YY">
+            <input type="text" id="drawer_cardCVV" class="form-control" placeholder="CVV">
+          </div>
+          <input type="text" id="drawer_cardName" class="form-control" placeholder="Cardholder Name">
+        </div>
+        <div id="drawer_msg"></div>
+        <div class="d-flex gap-2">
+          <button class="btn btn-success" type="submit">Place Order</button>
+          <button class="btn btn-outline-secondary" type="button" data-bs-dismiss="offcanvas">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- BACK TO TOP -->
+  <div id="toTop" title="Back to top">↑</div>
+
+  <!-- FOOTER -->
+  <footer class="bg-dark text-light pt-5 pb-3" >
+    <div class="container-xl">
+      <div class="row">
+
+        <!-- COMPANY INFO -->
+        <div class="col-md-4 mb-4">
+          <h5 class="text-white mb-3"><strong>TechStore</strong></h5>
+          <p class="small text-muted">Leading IT Equipment supplier in Karachi with premium products, free installation,
+            and professional repair services. Your trusted tech partner!</p>
+          <p class="small">📍 Karachi, Pakistan<br>📞 +92 300 1234567<br>✉️ info@techstore.com</p>
+          <div class="d-flex gap-2 mt-2">
+            <a href="#" class="text-light"><i class="bi bi-facebook"></i></a>
+            <a href="#" class="text-light"><i class="bi bi-twitter"></i></a>
+            <a href="#" class="text-light"><i class="bi bi-instagram"></i></a>
+            <a href="#" class="text-light"><i class="bi bi-linkedin"></i></a>
+          </div>
+        </div>
+
+        <!-- QUICK LINKS -->
+        <div class="col-md-2 mb-4">
+          <h6 class="text-white mb-3">Quick Links</h6>
+          <ul class="list-unstyled small">
+            <li><a href="home" class="text-light text-decoration-none">Home</a></li>
+            <li><a href="services" class="text-light text-decoration-none">Services</a></li>
+            <li><a href="about" class="text-light text-decoration-none">About Us</a></li>
+            <li><a href="contact" class="text-light text-decoration-none">Contact</a></li>
+            <li><a href="faqs" class="text-light text-decoration-none">FAQs</a></li>
+            <li><a href="reviews" class="text-light text-decoration-none">Reviews</a></li>
+          </ul>
+        </div>
+
+        <!-- NEWSLETTER -->
+        <div class="col-md-6 mb-4">
+          <h6 class="text-white mb-3">Subscribe to our Newsletter</h6>
+          <p class="small text-muted">Get updates about new products, services, and exclusive offers.</p>
+          <form class="d-flex flex-column flex-sm-row gap-2">
+            <input type="email" class="form-control" placeholder="Enter your email" required>
+            <button class="btn btn-danger" type="submit">Subscribe</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- FOOTER BOTTOM -->
+      <div class="border-top border-secondary pt-3 mt-3 text-center small text-muted">
+        © <span id="yr"></span> TechStore. All Rights Reserved.
+      </div>
+    </div>
+
+  </footer>
+
+
+  <!-- jQuery and Bootstrap JS (CDN) -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+
+/*** CART FUNCTIONALITY***/
+const cart = [];
+
+// Update the cart display
+function updateCart() {
+  const cartItemsDiv = document.getElementById('cartItems');
+  cartItemsDiv.innerHTML = '';
+  let total = 0;
+
+  cart.forEach((item, idx) => {
+    total += item.price * item.qty;
+    const div = document.createElement('div');
+    div.classList.add('cart-item');
+    div.innerHTML = `
+      <img src="${item.img}" alt="${item.title}">
+      <div>
+          <div>${item.title}</div>
+          <div class="quantity-controls">
+              <button onclick="decreaseQty(${idx})">-</button>
+              ${item.qty}
+              <button onclick="increaseQty(${idx})">+</button>
+          </div>
+      </div>
+      <div>PKR ${item.price * item.qty}</div>
+    `;
+    cartItemsDiv.appendChild(div);
+  });
+
+  document.getElementById('cartTotal').innerText = `PKR ${total}`;
+}
+
+// Cart quantity controls
+function increaseQty(index) { cart[index].qty++; updateCart(); }
+function decreaseQty(index) {
+  if (cart[index].qty > 1) cart[index].qty--;
+  else cart.splice(index, 1);
+  updateCart();
+}
+
+// Add to cart buttons
+document.querySelectorAll('.btn-cart').forEach(btn => {
+  btn.addEventListener('click', e => {
+    const card = e.target.closest('.card-product');
+    const prod = JSON.parse(card.dataset.prod);
+    const exist = cart.find(i => i.title === prod.title);
+    if (exist) exist.qty++;
+    else cart.push({ ...prod, qty: 1 });
+    document.getElementById('checkoutDrawer').classList.add('open');
+    updateCart();
+  });
+});
+
+// Buy now buttons (clears cart and adds selected)
+document.querySelectorAll('.btn-buy').forEach(btn => {
+  btn.addEventListener('click', e => {
+    const card = e.target.closest('.card-product');
+    const prod = JSON.parse(card.dataset.prod);
+    cart.length = 0;
+    cart.push({ ...prod, qty: 1 });
+    document.getElementById('checkoutDrawer').classList.add('open');
+    updateCart();
+  });
+});
+
+// Checkout drawer controls
+ const drawer = document.getElementById('checkoutDrawer');
+const closeBtn = document.getElementById('closeDrawer');
+const paymentMethod = document.getElementById('paymentMethod');
+const cardDetails = document.getElementById('cardDetails');
+
+function openDrawer() { drawer.classList.add('open'); }
+function closeDrawerFunc() { drawer.classList.remove('open'); }
+
+closeBtn.addEventListener('click', closeDrawerFunc);
+
+// Show card details
+paymentMethod.addEventListener('change', () => {
+  cardDetails.style.display = paymentMethod.value === 'card' ? 'block' : 'none';
+});
+
+// Card number detection
+const cardInput = document.getElementById('cardNumber');
+const visaIcon = document.getElementById('visaIcon');
+const masterIcon = document.getElementById('masterIcon');
+const amexIcon = document.getElementById('amexIcon');
+
+cardInput.addEventListener('input', () => {
+  const number = cardInput.value;
+  visaIcon.classList.remove('active');
+  masterIcon.classList.remove('active');
+  amexIcon.classList.remove('active');
+
+  if (/^4/.test(number)) visaIcon.classList.add('active');
+  else if (/^5[1-5]/.test(number)) masterIcon.classList.add('active');
+  else if (/^3[47]/.test(number)) amexIcon.classList.add('active');
+});
+
+// Offcanvas drawer: toggle card fields and detect card brand in drawer
+const drawerPayment = document.getElementById('drawer_payment');
+const drawerCardDetails = document.getElementById('drawer_cardDetails');
+const drawerCardInput = document.getElementById('drawer_cardNumber');
+const drawerVisa = document.getElementById('drawer_visaIcon');
+const drawerMaster = document.getElementById('drawer_masterIcon');
+const drawerAmex = document.getElementById('drawer_amexIcon');
+
+if (drawerPayment && drawerCardDetails) {
+  drawerPayment.addEventListener('change', () => {
+    drawerCardDetails.style.display = drawerPayment.value === 'card' ? 'block' : 'none';
+  });
+}
+
+if (drawerCardInput) {
+  drawerCardInput.addEventListener('input', () => {
+    const v = drawerCardInput.value || '';
+    if (drawerVisa) drawerVisa.classList.remove('active');
+    if (drawerMaster) drawerMaster.classList.remove('active');
+    if (drawerAmex) drawerAmex.classList.remove('active');
+
+    if (/^4/.test(v)) drawerVisa && drawerVisa.classList.add('active');
+    else if (/^5[1-5]/.test(v)) drawerMaster && drawerMaster.classList.add('active');
+    else if (/^3[47]/.test(v)) drawerAmex && drawerAmex.classList.add('active');
+  });
+}
+/*************** NAVBAR & SCROLL EFFECTS ***************/
+const nav = document.querySelector('.navbar-grad');
+const toTop = document.getElementById('toTop');
+
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 20);
+  toTop.classList.toggle('show', window.scrollY > 420);
+});
+
+toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+// Smooth scroll for anchors
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', function (e) {
+    const target = document.querySelector(this.getAttribute('href'));
+    if (target) {
+      e.preventDefault();
+      window.scrollTo({ top: target.offsetTop - 80, behavior: 'smooth' });
+    }
+  });
+});
+
+
+/*************** FADE-IN ANIMATION ***************/
+document.addEventListener('DOMContentLoaded', () => {
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.fade-in').forEach(el => io.observe(el));
+});
+
+
+/*************** CONTACT FORM ***************/
+const contactForm = document.getElementById('contactForm');
+
+contactForm.addEventListener('submit', function (e) {
+  e.preventDefault();
+
+  const name = document.getElementById('ct_name').value.trim();
+  const email = document.getElementById('ct_email').value.trim();
+  const subject = document.getElementById('ct_subject') ? document.getElementById('ct_subject').value.trim() : '';
+  const message = document.getElementById('ct_msg').value.trim();
+  const resp = document.getElementById('ct_resp');
+
+  // Basic validation
+  if (!name || !email || !message || (contactForm.querySelector('#ct_subject') && !subject)) {
+    resp.innerHTML = '<div class="text-danger">Please fill in all fields.</div>';
+    return;
+  }
+
+  const emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+  if (!emailPattern.test(email)) {
+    resp.innerHTML = '<div class="text-danger">Please enter a valid email address.</div>';
+    return;
+  }
+
+  // Simulated submission (replace with backend call)
+  resp.innerHTML = '<div class="text-success">Thank you! Your message has been sent.</div>';
+  contactForm.reset();
+});
+
+
+
+/*************** MISC ***************/
+// Dynamic year
+// ---------------- CHECKOUT FORM VALIDATION & ALERTS ----------------
+// Helpers
+function isValidEmail(email) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email); }
+function digitsOnly(str) { return str.replace(/\s+/g,'').replace(/[^0-9]/g,''); }
+function isValidExpiry(mmYY) {
+  if (!/^(0[1-9]|1[0-2])\/(\d{2})$/.test(mmYY)) return false;
+  const [m, y] = mmYY.split('/').map(Number);
+  const now = new Date();
+  const fullYear = 2000 + y;
+  // Last day of month
+  const exp = new Date(fullYear, m, 0, 23, 59, 59);
+  return exp >= now;
+}
+
+// OFFCANVAS (drawer) form validation
+const drawerFormEl = document.getElementById('drawerForm');
+const drawerMsgEl = document.getElementById('drawer_msg');
+const offcanvasEl = document.querySelector('.offcanvas#checkoutDrawer');
+if (drawerFormEl) {
+  drawerFormEl.addEventListener('submit', function (e) {
+    e.preventDefault();
+    const name = document.getElementById('drawer_name')?.value.trim() || '';
+    const email = document.getElementById('drawer_email')?.value.trim() || '';
+    const phone = document.getElementById('drawer_phone')?.value.trim() || '';
+    const qty = Number(document.getElementById('drawer_qty')?.value || 0);
+    const address = document.getElementById('drawer_address')?.value.trim() || '';
+    const payment = document.getElementById('drawer_payment')?.value || '';
+    const errors = [];
+
+    if (!name) errors.push('Please enter full name.');
+    if (!email || !isValidEmail(email)) errors.push('Please enter a valid email.');
+    if (!phone || phone.length < 6) errors.push('Please enter a valid phone number.');
+    if (!qty || qty < 1) errors.push('Quantity must be at least 1.');
+    if (!address) errors.push('Please enter delivery address.');
+
+    if (payment === 'card') {
+      const cnum = digitsOnly(document.getElementById('drawer_cardNumber')?.value || '');
+      const cexp = (document.getElementById('drawer_cardExpiry')?.value || '').trim();
+      const ccv = (document.getElementById('drawer_cardCVV')?.value || '').trim();
+      const cname = (document.getElementById('drawer_cardName')?.value || '').trim();
+      if (!/^[0-9]{13,19}$/.test(cnum)) errors.push('Please enter a valid card number (13-19 digits).');
+      if (!isValidExpiry(cexp)) errors.push('Please enter a valid expiry date in MM/YY not in the past.');
+      if (!/^[0-9]{3,4}$/.test(ccv)) errors.push('Please enter a valid CVV (3 or 4 digits).');
+      if (!cname) errors.push('Please enter the cardholder name.');
+    }
+
+    if (errors.length) {
+      drawerMsgEl.innerHTML = `<div class="alert alert-danger">${errors.join('<br>')}</div>`;
+      return;
+    }
+
+    // Success: simulate order
+    drawerMsgEl.innerHTML = '<div class="alert alert-success">Order placed successfully! Preparing confirmation...</div>';
+    try { window.alert('Thank you! Your order has been placed.'); } catch (err) { /* ignore */ }
+
+    // Clear cart and UI
+    cart.length = 0; updateCart();
+    drawerFormEl.reset();
+
+    // Close the offcanvas (use bootstrap API)
+    if (offcanvasEl) {
+      try { bootstrap.Offcanvas.getOrCreateInstance(offcanvasEl).hide(); } catch (err) { /* ignore */ }
+    }
+  });
+}
+
+// FIXED CHECKOUT DRAWER (the other drawer on page) validation and alert
+const fixedCheckoutBtn = document.getElementById('checkoutBtn');
+const fixedMsgContainer = document.getElementById('cartItems'); // reuse area to show message briefly
+if (fixedCheckoutBtn) {
+  fixedCheckoutBtn.addEventListener('click', function (e) {
+    e.preventDefault();
+    const name = document.getElementById('custName')?.value.trim() || '';
+    const phone = document.getElementById('custPhone')?.value.trim() || '';
+    const city = document.getElementById('city')?.value.trim() || '';
+    const house = document.getElementById('house')?.value.trim() || '';
+    const street = document.getElementById('street')?.value.trim() || '';
+    const payment = document.getElementById('paymentMethod')?.value || '';
+    const errors = [];
+
+    if (!name) errors.push('Please enter your name.');
+    if (!phone || phone.length < 6) errors.push('Please enter a valid phone number.');
+    if (!city) errors.push('Please enter city.');
+    if (!house && !street) errors.push('Please enter house or street details.');
+
+    if (payment === 'card') {
+      const cnum = digitsOnly(document.getElementById('cardNumber')?.value || '');
+      const cexp = (document.getElementById('cardExpiry')?.value || '').trim();
+      const ccv = (document.getElementById('cardCVV')?.value || '').trim();
+      const cname = (document.getElementById('cardName')?.value || '').trim();
+      if (!/^[0-9]{13,19}$/.test(cnum)) errors.push('Please enter a valid card number (13-19 digits).');
+      if (!isValidExpiry(cexp)) errors.push('Please enter a valid expiry date in MM/YY not in the past.');
+      if (!/^[0-9]{3,4}$/.test(ccv)) errors.push('Please enter a valid CVV (3 or 4 digits).');
+      if (!cname) errors.push('Please enter the cardholder name.');
+    }
+
+    if (errors.length) {
+      if (fixedMsgContainer) fixedMsgContainer.innerHTML = `<div class="alert alert-danger">${errors.join('<br>')}</div>`;
+      return;
+    }
+
+    // success
+    if (fixedMsgContainer) fixedMsgContainer.innerHTML = '<div class="alert alert-success">Order placed successfully! We will contact you shortly.</div>';
+    try { window.alert('Thank you! Your order has been placed.'); } catch (err) { }
+    // Clear cart and close fixed drawer if open
+    cart.length = 0; updateCart();
+    closeDrawerFunc();
+  });
+}
+
+// Dynamic year
+document.getElementById('yr').textContent = new Date().getFullYear();
+
+  
+
+  </script>
+
+</body>
+
+</html>
